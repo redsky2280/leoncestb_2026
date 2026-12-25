@@ -1,0 +1,11 @@
+# 2.59: Live TV Pro Interfaces (Aurum Cine-Glass & Velvet Nocturne)
+
+Changed / added files:
+- `app/src/main/java/com/example/leoncestb/LiveTvProStyle.kt` (new): defines the two Pro Live TV palettes and persisted mode preference (`aurum` and `nocturne`).
+- `app/src/main/java/com/example/leoncestb/LiveTvOsd.kt` (new): Velvet Nocturne's frosted left dual-drawer (Groups + Channels), sleek bottom Now/Next OSD bar, shared category/channel rows with inline NOW title, progress bar, `↺ Replay` archive badges, and Catch-Up Replay Slots dialog.
+- `app/src/main/java/com/example/leoncestb/LiveTvScreen.kt`: unified high-speed Live TV experience supporting Stalker, Xtream Codes, and M3U with:
+  - **Aurum Cine-Glass** (`#050507` OLED Obsidian, `#111217` Smoked Glass, `#D4AF37` Champagne Gold, `#F5D061` Gold Focus Ring, `#F7F4EB` Soft Ivory): Cinema Split-Stage browser with top filter pills (`All`, `Favourites`, `Recent`, `Catch-Up`), full-width readable categories (`210.dp`), channel rows with inline NOW title + gold progress bar, clean 16:9 stage + unified Now / Next / Later card with zero duplicated metadata, plus 0ms fullscreen transition into the instant OSD drawer.
+  - **Velvet Nocturne** (`#0C0710` Velvet Aubergine, `#1B1026` Plum Glass, `#E8998D` Rose-Bronze, `#C4B5FD` Soft Lavender, `#FAF5F0` Warm Ivory): Full-Bleed Ambient Overlay with 100% live video canvas behind the frosted dual-drawer and bottom Now/Next OSD bar, entering clean fullscreen with 0ms re-buffering (single persistent `PlayerView` + `SharedPlayer` with zero teardown/handoff).
+- `app/src/main/java/com/example/leoncestb/SettingsScreen.kt`: added the **Live TV Pro Interface** selector card allowing instant switching between **Aurum Cine-Glass** and **Velvet Nocturne** (plus both palettes added to `AppTheme.kt`).
+- `app/src/main/java/com/example/leoncestb/PlaylistSources.kt`, `PortalRepository.kt`, `ChannelCache.kt`, `ChannelPreview.kt`: unified Stalker, single-call Xtream `get_live_streams` + Base64 `get_short_epg`, `↺ Replay` archive metadata caching, and graceful non-EPG fallback for M3U playlists.
+- `app/src/main/java/com/example/leoncestb/MainActivity.kt` & `PlaylistScreen.kt`: edge-to-edge Live TV canvas, `LiveTvProStyle` startup loading, unified Back handling, and routing Xtream/M3U/Stalker Live TV profiles through the unified `LiveTvScreen`.
